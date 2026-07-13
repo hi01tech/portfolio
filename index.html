@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mahnoor Imran — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF5EC;
+    --cream-deep:#F3E9DC;
+    --blush:#F1D9CF;
+    --blush-soft:#F7E5DC;
+    --blush-deep:#D6A897;
+    --navy:#22304F;
+    --navy-deep:#161F35;
+    --ink:#33291F;
+    --ink-soft:#5E4E43;
+    --line: rgba(34,48,79,0.14);
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+
+  html{ scroll-behavior:smooth; font-size:18px; }
+
+  body{
+    background:
+      radial-gradient(circle at 12% 0%, var(--blush-soft) 0%, transparent 45%),
+      radial-gradient(circle at 90% 15%, var(--cream) 0%, transparent 40%),
+      radial-gradient(circle at 50% 100%, var(--blush-soft) 0%, transparent 50%),
+      var(--blush);
+    background-attachment:fixed;
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    line-height:1.65;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3, .brand{
+    font-family:'Fraunces', serif;
+    color:var(--navy);
+    font-weight:500;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+
+  .container{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* ---------- Nav ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(241,217,207,0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.container{
+    display:flex; align-items:center; justify-content:space-between;
+    padding-top:20px; padding-bottom:20px;
+  }
+  .brand{ font-size:1.25rem; letter-spacing:0.02em; }
+  .brand span{ color:var(--blush-deep); }
+  .nav-links{ display:flex; gap:36px; list-style:none; }
+  .nav-links a{
+    font-size:0.92rem; color:var(--navy); font-weight:500;
+    position:relative; padding-bottom:4px;
+  }
+  .nav-links a::after{
+    content:''; position:absolute; left:0; bottom:0; height:1px; width:0;
+    background:var(--blush-deep); transition:width .3s ease;
+  }
+  .nav-links a:hover::after{ width:100%; }
+  .nav-toggle{ display:none; background:none; border:none; cursor:pointer; }
+  .nav-toggle span, .nav-toggle span::before, .nav-toggle span::after{
+    display:block; width:24px; height:2px; background:var(--navy); position:relative; transition:.3s;
+  }
+  .nav-toggle span::before, .nav-toggle span::after{ content:''; position:absolute; }
+  .nav-toggle span::before{ top:-7px; }
+  .nav-toggle span::after{ top:7px; }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    padding:110px 0 100px;
+    overflow:hidden;
+  }
+  .hero-arc{
+    position:absolute;
+    top:-180px; right:-160px;
+    width:520px; height:520px;
+    border-radius:50%;
+    background:radial-gradient(circle at 30% 30%, var(--cream), var(--blush-soft) 70%);
+    opacity:0.6;
+    z-index:0;
+  }
+  .hero-arc.two{
+    top:auto; bottom:-220px; right:auto; left:-180px;
+    width:380px; height:380px;
+    background:radial-gradient(circle at 60% 40%, var(--cream), transparent 75%);
+    opacity:0.5;
+  }
+  .hero .container{ position:relative; z-index:1; }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:10px;
+    font-size:0.82rem; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--ink-soft); margin-bottom:22px;
+  }
+  .eyebrow::before{
+    content:''; width:26px; height:1px; background:var(--blush-deep);
+  }
+  .hero h1{
+    font-size:clamp(2.4rem, 5.5vw, 4rem);
+    line-height:1.08;
+    max-width:11ch;
+    margin-bottom:22px;
+  }
+  .hero h1 em{
+    font-style:italic; color:var(--blush-deep);
+  }
+  .hero p.lede{
+    max-width:480px;
+    font-size:1.08rem;
+    color:var(--ink-soft);
+    margin-bottom:36px;
+  }
+  .hero-actions{ display:flex; gap:16px; flex-wrap:wrap; }
+
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:14px 28px;
+    border-radius:999px;
+    font-size:0.92rem; font-weight:500;
+    border:1px solid transparent;
+    cursor:pointer;
+    transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+  }
+  .btn-primary{
+    background:var(--navy); color:var(--cream);
+    box-shadow:0 8px 20px -8px rgba(22,31,53,0.55);
+  }
+  .btn-primary:hover{ background:var(--navy-deep); transform:translateY(-2px); }
+  .btn-outline{
+    border-color:var(--navy); color:var(--navy);
+  }
+  .btn-outline:hover{ background:var(--blush-soft); transform:translateY(-2px); }
+
+  /* ---------- Section shell ---------- */
+  section{ padding:88px 0; position:relative; }
+  .section-head{ margin-bottom:52px; max-width:560px; }
+  .section-tag{
+    font-size:0.8rem; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--blush-deep); font-weight:600; margin-bottom:14px; display:block;
+  }
+  .section-head h2{ font-size:clamp(1.7rem, 3.2vw, 2.3rem); margin-bottom:14px; }
+  .section-head p{ color:var(--ink-soft); }
+
+  .divider{
+    height:1px; width:100%;
+    background:linear-gradient(to right, transparent, var(--line) 20%, var(--line) 80%, transparent);
+  }
+
+  /* ---------- About ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns:0.9fr 1.1fr;
+    gap:56px;
+    align-items:start;
+  }
+  .about-card{
+    background:var(--cream);
+    border-radius:24px;
+    padding:32px;
+    border:1px solid var(--line);
+  }
+  .about-card h3{ font-size:1.05rem; margin-bottom:16px; }
+  .about-list{ list-style:none; display:flex; flex-direction:column; gap:14px; }
+  .about-list li{
+    font-size:0.94rem; color:var(--ink);
+    display:flex; gap:10px; align-items:baseline;
+  }
+  .about-list li strong{ color:var(--navy); font-weight:600; min-width:96px; }
+  .about-text p{ margin-bottom:18px; color:var(--ink); }
+  .about-text p:last-child{ margin-bottom:0; }
+  .interest-tags{ display:flex; gap:10px; flex-wrap:wrap; margin-top:22px; }
+  .tag{
+    padding:8px 16px; border-radius:999px;
+    background:var(--cream-deep); color:var(--navy);
+    font-size:0.85rem; font-weight:500; border:1px solid var(--line);
+  }
+
+  /* ---------- Skills ---------- */
+  .skills-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:24px;
+  }
+  .skill-card{
+    background:var(--cream);
+    border:1px solid rgba(34,48,79,0.08);
+    border-radius:20px;
+    padding:28px 24px;
+    transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  }
+  .skill-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 16px 30px -18px rgba(34,48,79,0.35);
+    border-color:var(--blush-deep);
+  }
+  .skill-icon{
+    width:44px; height:44px; border-radius:12px;
+    background:var(--navy); color:var(--cream);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces', serif; font-size:1.1rem; margin-bottom:18px;
+  }
+  .skill-card h3{ font-size:1.05rem; margin-bottom:8px; }
+  .skill-card p{ color:var(--ink-soft); font-size:0.9rem; }
+  .skill-bar{
+    margin-top:16px; height:5px; border-radius:999px; background:var(--cream-deep); overflow:hidden;
+  }
+  .skill-bar span{
+    display:block; height:100%; background:var(--blush-deep); border-radius:999px;
+  }
+
+  /* ---------- Projects ---------- */
+  .projects-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:28px;
+  }
+  .project-card{
+    background:var(--navy);
+    color:var(--cream);
+    border-radius:24px;
+    padding:38px 32px;
+    position:relative;
+    overflow:hidden;
+    min-height:260px;
+    display:flex; flex-direction:column; justify-content:space-between;
+  }
+  .project-card::after{
+    content:'';
+    position:absolute; top:-60px; right:-60px;
+    width:180px; height:180px; border-radius:50%;
+    background:rgba(243,217,211,0.14);
+  }
+  .project-card .p-label{
+    font-size:0.78rem; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--blush); opacity:0.85; margin-bottom:14px; display:block;
+  }
+  .project-card h3{ color:var(--cream); font-size:1.4rem; margin-bottom:12px; }
+  .project-card p{ color:rgba(251,245,238,0.78); font-size:0.94rem; max-width:38ch; }
+  .project-tools{ display:flex; gap:8px; flex-wrap:wrap; margin-top:22px; position:relative; z-index:1; }
+  .project-tools span{
+    font-size:0.78rem; padding:6px 12px; border-radius:999px;
+    background:rgba(251,245,238,0.1); border:1px solid rgba(251,245,238,0.25);
+  }
+
+  /* ---------- Education ---------- */
+  .timeline{ display:flex; flex-direction:column; gap:0; }
+  .tl-item{
+    display:grid; grid-template-columns:140px 24px 1fr;
+    gap:8px;
+  }
+  .tl-time{ color:var(--ink-soft); font-size:0.9rem; padding-top:4px; }
+  .tl-rail{ display:flex; flex-direction:column; align-items:center; }
+  .tl-dot{ width:11px; height:11px; border-radius:50%; background:var(--blush-deep); border:3px solid var(--cream); box-shadow:0 0 0 1px var(--blush-deep); margin-top:6px; }
+  .tl-line{ flex:1; width:1px; background:var(--line); margin-top:6px; }
+  .tl-item:last-child .tl-line{ display:none; }
+  .tl-content{ padding-bottom:44px; }
+  .tl-content h3{ font-size:1.1rem; margin-bottom:6px; }
+  .tl-content p{ color:var(--ink-soft); font-size:0.94rem; }
+
+  /* ---------- Contact ---------- */
+  .contact-box{
+    background:var(--cream);
+    border-radius:28px;
+    padding:56px;
+    text-align:center;
+    border:1px solid rgba(34,48,79,0.08);
+  }
+  .contact-box h2{ font-size:clamp(1.6rem, 3vw, 2.1rem); margin-bottom:16px; }
+  .contact-box p{ color:var(--ink-soft); max-width:440px; margin:0 auto 30px; }
+  .contact-links{ display:flex; justify-content:center; gap:16px; flex-wrap:wrap; }
+
+  footer{
+    padding:36px 0; text-align:center;
+    font-size:0.85rem; color:var(--ink-soft);
+    border-top:1px solid var(--line);
+  }
+
+  /* ---------- Reveal on scroll ---------- */
+  .reveal{ opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    .reveal{ opacity:1; transform:none; transition:none; }
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:860px){
+    .about-grid, .skills-grid, .projects-grid{ grid-template-columns:1fr; }
+    .tl-item{ grid-template-columns:100px 20px 1fr; }
+  }
+  @media (max-width:680px){
+    .nav-links{
+      position:absolute; top:100%; left:0; right:0;
+      background:var(--cream); flex-direction:column; gap:0;
+      border-bottom:1px solid var(--line);
+      max-height:0; overflow:hidden; transition:max-height .35s ease;
+    }
+    .nav-links.open{ max-height:280px; }
+    .nav-links li{ border-top:1px solid var(--line); }
+    .nav-links a{ display:block; padding:16px 32px; }
+    .nav-toggle{ display:block; }
+    .hero{ padding:80px 0 70px; }
+    .contact-box{ padding:36px 22px; }
+    body{ background-attachment:scroll; }
+  }
+
+  :focus-visible{ outline:2px solid var(--navy); outline-offset:3px; }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="container">
+    <a href="#top" class="brand">Mahnoor <span>Imran</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu"><span></span></button>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-arc"></div>
+    <div class="hero-arc two"></div>
+    <div class="container">
+      <span class="eyebrow">Class 9 · Sir Syed School · GIAIC Summer Camp</span>
+      <h1>Building clean, <em>thoughtful</em> web experiences.</h1>
+      <p class="lede">Hi, I'm Mahnoor — a student learning to turn ideas into simple, well-organized websites and small games with HTML, CSS and JavaScript.</p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">View my work</a>
+        <a href="#contact" class="btn btn-outline">Get in touch</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="container"><div class="divider"></div></div>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">About</span>
+        <h2>A little about me</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-card reveal">
+          <h3>Quick facts</h3>
+          <ul class="about-list">
+            <li><strong>Grade</strong> Class 9</li>
+            <li><strong>School</strong> Sir Syed School</li>
+            <li><strong>Program</strong> GIAIC Summer Camp</li>
+            <li><strong>Focus</strong> Front-end development</li>
+          </ul>
+        </div>
+        <div class="about-text reveal">
+          <p>I'm currently in Class 9 at Sir Syed School, and this summer I'm also part of the GIAIC Summer Camp, where I'm building my programming skills from the ground up.</p>
+          <p>Outside of tech, I enjoy learning English, Physics and Biology — I like subjects that reward careful thinking and clear explanations, which is probably why I'm drawn to writing clean code too.</p>
+          <p>Right now I'm sharpening my HTML, CSS and JavaScript skills, one small project at a time.</p>
+          <div class="interest-tags">
+            <span class="tag">English</span>
+            <span class="tag">Physics</span>
+            <span class="tag">Biology</span>
+            <span class="tag">Web Development</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">Skills</span>
+        <h2>What I'm working with</h2>
+        <p>Steadily building a solid front-end foundation.</p>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card reveal">
+          <div class="skill-icon">H</div>
+          <h3>HTML</h3>
+          <p>Structuring clean, semantic pages that are easy to read and maintain.</p>
+          <div class="skill-bar"><span style="width:78%"></span></div>
+        </div>
+        <div class="skill-card reveal">
+          <div class="skill-icon">C</div>
+          <h3>CSS</h3>
+          <p>Styling layouts with attention to spacing, color and small details.</p>
+          <div class="skill-bar"><span style="width:70%"></span></div>
+        </div>
+        <div class="skill-card reveal">
+          <div class="skill-icon">J</div>
+          <h3>JavaScript</h3>
+          <p>Learning to add logic and interactivity to bring pages to life.</p>
+          <div class="skill-bar"><span style="width:60%"></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">Projects</span>
+        <h2>Things I've built</h2>
+        <p>Two projects I'm proud of so far.</p>
+      </div>
+      <div class="projects-grid">
+        <div class="project-card reveal">
+          <div>
+            <span class="p-label">Game</span>
+            <h3>Fruit Mursh Game</h3>
+            <p>A fun, interactive browser game built to practice JavaScript logic, event handling and dynamic scoring.</p>
+          </div>
+          <div class="project-tools">
+            <span>HTML</span><span>CSS</span><span>JavaScript</span>
+          </div>
+        </div>
+        <div class="project-card reveal">
+          <div>
+            <span class="p-label">Website</span>
+            <h3>Portfolio Website</h3>
+            <p>My personal portfolio, designed to be clean, warm and organized — a reflection of how I like to present my work.</p>
+          </div>
+          <div class="project-tools">
+            <span>HTML</span><span>CSS</span><span>Design</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section id="education">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">Education</span>
+        <h2>My learning journey</h2>
+      </div>
+      <div class="timeline">
+        <div class="tl-item reveal">
+          <div class="tl-time">Ongoing</div>
+          <div class="tl-rail"><div class="tl-dot"></div><div class="tl-line"></div></div>
+          <div class="tl-content">
+            <h3>Sir Syed School</h3>
+            <p>Currently studying in Class 9, with a strong interest in English, Physics and Biology.</p>
+          </div>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-time">Summer 2026</div>
+          <div class="tl-rail"><div class="tl-dot"></div><div class="tl-line"></div></div>
+          <div class="tl-content">
+            <h3>GIAIC Summer Camp</h3>
+            <p>Learning the fundamentals of web development — HTML, CSS and JavaScript — through hands-on projects.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-box reveal">
+        <h2>Let's connect</h2>
+        <p>I'm always happy to talk about projects, learning web development, or just to say hello.</p>
+        <div class="contact-links">
+          <a href="mailto:mahnoor.imran@example.com" class="btn btn-primary">Email Me</a>
+          <a href="#" class="btn btn-outline">LinkedIn</a>
+          <a href="#" class="btn btn-outline">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    &copy; 2026 Mahnoor Imran. Designed with care.
+  </div>
+</footer>
+
+<script>
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
